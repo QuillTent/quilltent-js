@@ -1,0 +1,37 @@
+---
+import { buildImageAttributes, type ImageObject } from "@quilltent/core";
+
+interface Props {
+  image: ImageObject;
+  variant?: string;
+  alt?: string;
+  sizes?: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+  decoding?: "async" | "sync" | "auto";
+}
+
+const {
+  image,
+  variant,
+  alt,
+  sizes,
+  class: className,
+  loading = "lazy",
+  decoding = "async",
+} = Astro.props;
+
+const attrs = buildImageAttributes(image, { variant, alt });
+---
+
+<img
+  src={attrs.src}
+  srcset={attrs.srcSet || undefined}
+  sizes={sizes}
+  width={attrs.width}
+  height={attrs.height}
+  alt={attrs.alt}
+  loading={loading}
+  decoding={decoding}
+  class={className}
+/>

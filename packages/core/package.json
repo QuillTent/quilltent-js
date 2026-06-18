@@ -1,0 +1,56 @@
+{
+	"name": "@quilltent/core",
+	"version": "0.0.1",
+	"description": "Framework-agnostic SDK for QuillTent, the client-safe headless CMS. Content fetching, forms, and render helpers for any Node.js or Deno runtime.",
+	"type": "module",
+	"license": "MIT",
+	"author": "QuillTent",
+	"homepage": "https://quilltent.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/quilltent/quilltent-js.git",
+		"directory": "packages/core"
+	},
+	"keywords": [
+		"quilltent",
+		"headless-cms",
+		"cms",
+		"sdk",
+		"content"
+	],
+	"sideEffects": false,
+	"files": [
+		"dist"
+	],
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		}
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsc --noEmit",
+		"clean": "rimraf dist"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.0",
+		"rimraf": "^6.0.1"
+	}
+}

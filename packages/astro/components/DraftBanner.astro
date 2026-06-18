@@ -1,0 +1,39 @@
+---
+interface Props {
+  exitPreviewPath?: string;
+  label?: string;
+}
+
+const {
+  exitPreviewPath = "/api/quilltent/exit-preview",
+  label = "Draft View — seeing unpublished changes",
+} = Astro.props;
+---
+
+<div class="qt-draft-banner" role="status" aria-live="polite">
+  <span>{label}</span>
+  <a href={exitPreviewPath}>Switch to Live</a>
+</div>
+
+<style>
+  .qt-draft-banner {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2147483647;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    font: 14px system-ui, sans-serif;
+    color: #fff;
+    background: #111827;
+  }
+
+  .qt-draft-banner a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+</style>

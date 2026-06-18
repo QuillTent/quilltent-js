@@ -1,0 +1,42 @@
+{
+	"name": "quilltent",
+	"version": "0.0.1",
+	"description": "Official CLI for QuillTent, the client-safe headless CMS. Run `npx quilltent init` to scaffold your project.",
+	"type": "module",
+	"license": "MIT",
+	"author": "QuillTent",
+	"homepage": "https://quilltent.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/quilltent/quilltent-js.git",
+		"directory": "packages/cli"
+	},
+	"keywords": [
+		"quilltent",
+		"headless-cms",
+		"cli",
+		"scaffold"
+	],
+	"bin": {
+		"quilltent": "./dist/cli.js"
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsc --noEmit",
+		"clean": "rimraf dist"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.0",
+		"rimraf": "^6.0.1"
+	}
+}

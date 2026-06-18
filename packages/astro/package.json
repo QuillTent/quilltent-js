@@ -1,0 +1,63 @@
+{
+	"name": "@quilltent/astro",
+	"version": "0.0.1",
+	"description": "Astro integration for QuillTent: preview routes, QtImage and DraftBanner components. Built on @quilltent/core.",
+	"type": "module",
+	"license": "MIT",
+	"author": "QuillTent",
+	"homepage": "https://quilltent.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/quilltent/quilltent-js.git",
+		"directory": "packages/astro"
+	},
+	"keywords": [
+		"quilltent",
+		"headless-cms",
+		"astro",
+		"astro-integration",
+		"sdk"
+	],
+	"sideEffects": false,
+	"files": [
+		"dist",
+		"components"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./preview": {
+			"types": "./dist/preview.d.ts",
+			"default": "./dist/preview.js"
+		},
+		"./routes/preview": "./dist/routes/preview.js",
+		"./routes/exit-preview": "./dist/routes/exit-preview.js",
+		"./QtImage.astro": "./components/QtImage.astro",
+		"./DraftBanner.astro": "./components/DraftBanner.astro"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsc --noEmit",
+		"clean": "rimraf dist"
+	},
+	"dependencies": {
+		"@quilltent/core": "workspace:^"
+	},
+	"peerDependencies": {
+		"astro": ">=5.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.0",
+		"astro": "^6.0.0",
+		"rimraf": "^6.0.1"
+	}
+}

@@ -1,0 +1,77 @@
+{
+	"name": "@quilltent/nextjs",
+	"version": "0.0.1",
+	"description": "Next.js (App Router) integration for QuillTent: cached content fetchers, revalidate and preview route handlers, DraftBanner, and QtImage.",
+	"type": "module",
+	"license": "MIT",
+	"author": "QuillTent",
+	"homepage": "https://quilltent.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/quilltent/quilltent-js.git",
+		"directory": "packages/nextjs"
+	},
+	"keywords": [
+		"quilltent",
+		"headless-cms",
+		"nextjs",
+		"next",
+		"app-router",
+		"sdk"
+	],
+	"sideEffects": false,
+	"files": [
+		"dist"
+	],
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./components": {
+			"import": {
+				"types": "./dist/components/index.d.ts",
+				"default": "./dist/components/index.js"
+			},
+			"require": {
+				"types": "./dist/components/index.d.cts",
+				"default": "./dist/components/index.cjs"
+			}
+		}
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsc --noEmit",
+		"clean": "rimraf dist"
+	},
+	"dependencies": {
+		"@quilltent/core": "workspace:^"
+	},
+	"peerDependencies": {
+		"next": ">=15.0.0",
+		"react": ">=18.3.0",
+		"react-dom": ">=18.3.0"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.0",
+		"@types/react": "^19.0.0",
+		"@types/react-dom": "^19.0.0",
+		"next": "^16.2.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"rimraf": "^6.0.1"
+	}
+}
